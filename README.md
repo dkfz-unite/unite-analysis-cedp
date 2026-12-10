@@ -25,8 +25,15 @@ The easiest way to install the application is to use docker-compose:
 
 ### Docker
 [Dockerfile](Dockerfile) is used to build an image of the application.
-To build an image run the following command:
-```
+To build an image, publish [unite-commands](https://github.com/dkfz-unite/unite-commands) for the target platform to `./app` first (`app` is not committed and is ignored by Git), then build:
+```bash
+# in the unite-commands repository
+sh publish-linux-x64.sh # or publish-linux-arm64.sh
+
+# in this repository
+rm -rf app
+cp -r ../unite-commands/publish/linux-x64 app
+chmod a+rx app/commands
 docker build -t unite.analysis.cedp:latest .
 ```
 
